@@ -1,0 +1,148 @@
+version: "2"
+
+run:
+  concurrency: 4
+
+output:
+  formats:
+    tab:
+      path: stderr
+    code-climate:
+      path: ./gl-code-quality-report.json
+
+linters:
+  default: none
+  enable:
+    - asciicheck
+    - bidichk
+    - bodyclose
+    - dogsled
+#    - dupl
+#    - errcheck
+    - errname
+    - funlen
+#    - goconst
+    - gocritic
+#    - gocyclo
+    - gosec
+    - govet
+    - grouper
+    - ineffassign
+    - makezero
+    - mnd
+    - nakedret
+    - nilnil
+    - nlreturn
+    - paralleltest
+    - prealloc
+    - predeclared
+#    - revive
+#    - staticcheck
+    - unparam
+    - unused
+    - varnamelen
+    - whitespace
+    - wsl_v5
+
+  settings:
+    errcheck:
+      check-type-assertions: true
+      check-blank: true
+    funlen:
+      lines: 60
+      statements: 40
+    goconst:
+      min-len: 1
+      min-occurrences: 2
+    gocyclo:
+      min-complexity: 5
+    mnd:
+      ignored-functions:
+        - '^make$'
+    revive:
+      enable-all-rules: true
+      rules:
+        - name: var-naming
+          arguments:
+            - [ ]
+            - [ ]
+            - - skipPackageNameChecks: true
+        - name: line-length-limit
+          arguments:
+            - 120
+        - name: import-alias-naming
+          arguments:
+            - ^[a-z][a-zA-Z0-9]{0,}$
+        - name: add-constant
+          disabled: true
+        - name: flag-parameter
+          disabled: true
+        - name: unused-receiver
+          disabled: true
+        - name: confusing-naming
+          disabled: true
+        - name: package-comments
+          disabled: true
+        - name: exported
+          disabled: true
+        - name: bare-return
+          disabled: true
+        - name: max-public-structs
+          disabled: true
+    varnamelen:
+      ignore-names:
+        - id
+      ignore-decls:
+        - ok bool
+    wrapcheck:
+      ignore-package-globs:
+        - github.com/pkg/errors
+        - golang.org/x/sync/errgroup
+        - google.golang.org/grpc/status
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      - linters:
+          - funlen
+          - varnamelen
+        path: _test\.go
+      - linters:
+          - revive
+        path: _test\.go
+        text: ^(function-length|line-length-limit|add-constant|cognitive-complexity)
+      - linters:
+          - funlen
+          - revive
+        path: main\.go
+      - linters:
+          - goconst
+        path: (.+)_test\.go
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+
+issues:
+  uniq-by-line: false
+
+formatters:
+  enable:
+    - gci
+    - gofmt
+  settings:
+    gci:
+      sections:
+        - default
+        - localmodule
+        - standard
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$

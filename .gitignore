@@ -1,0 +1,8 @@
+.vscode
+builds
+.env
+configs/local.json
+configs/tls
+temp
+gl-code-quality-report.json
+

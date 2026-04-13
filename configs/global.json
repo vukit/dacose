@@ -1,0 +1,12 @@
+{
+    "server": {
+        "address": ":5050",
+        "protocol": "http",
+        "tls_certificate": "configs/tls/public.crt",
+        "tls_private_key": "configs/tls/private.key" 
+    },
+    "kafka": {
+        "address": "localhost:9092"
+    },
+    "users": []
+}

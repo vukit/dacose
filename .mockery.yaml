@@ -1,0 +1,11 @@
+recursive: true
+all: true
+dir: '{{.InterfaceDir}}'
+structname: 'Mock{{.InterfaceName}}'
+pkgname: 'mocks'
+filename: './mocks/{{.InterfaceName}}.go'
+template: testify
+template-data:
+  unroll-variadic: true
+packages:
+  github.com/vukit/dacose: {}
